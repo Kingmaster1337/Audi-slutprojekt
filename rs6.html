@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audi RS6</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .lightbox img {
+      max-width: 85%;
+      max-height: 85%;
+      border-radius: 15px;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: white;
+      font-size: 50px;
+      cursor: pointer;
+    }
+
+    .car-page img {
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+<body>
+
+<nav class="navbar">
+  <h2>AU<span>DI</span></h2>
+
+  <ul>
+    <li><a href="index.html">Hem</a></li>
+    <li><a href="index.html#models">Modeller</a></li>
+  </ul>
+</nav>
+
+<section class="car-page">
+
+  <h1>Audi RS6</h1>
+
+  <img
+    src="f513d3255b60253edabe547ec0f796d9.jpg"
+    alt="Audi RS6"
+    onclick="openLightbox(this)"
+  >
+
+  <p>
+    Audi RS6 är en kraftfull kombibil som kombinerar lyx,
+    prestanda och praktisk design. Den är känd för sin starka
+    V8-motor och aggressiva stil.
+  </p>
+
+  <div class="video-box">
+    <iframe
+      width="800"
+      height="450"
+      src="https://www.youtube.com/embed/nksVd-yQ_XM"
+      title="Audi RS6 Video"
+      frameborder="0"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <a href="index.html" class="btn">
+    Tillbaka
+  </a>
+
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+  
+  <span class="close">&times;</span>
+
+  <img id="lightbox-img">
+
+</div>
+
+<script>
+function openLightbox(img) {
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightbox-img").src = img.src;
+}
+
+function closeLightbox(event) {
+  if (
+    event.target.id === "lightbox" ||
+    event.target.classList.contains("close")
+  ) {
+    document.getElementById("lightbox").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audi R8</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .lightbox img {
+      max-width: 85%;
+      max-height: 85%;
+      border-radius: 15px;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: white;
+      font-size: 50px;
+      cursor: pointer;
+    }
+
+    .car-page img {
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+<body>
+
+<nav class="navbar">
+  <h2>AU<span>DI</span></h2>
+
+  <ul>
+    <li><a href="index.html">Hem</a></li>
+    <li><a href="index.html#models">Modeller</a></li>
+  </ul>
+</nav>
+
+<section class="car-page">
+
+  <h1>Audi R8</h1>
+
+  <img
+    src="er6ioHBVTIgx489I7iq0jdPJDewN_Sap4mlXZhJbVm2wG8yzyB2Fdt3di0qeD7G1gIir_78hkB9ND2AEiYm0UMH_KIQiHpbMTViurnjeBIc1b38fUPycg4lOoXwk_djuPgdYM-k02t2Rhj0o48mOJ60JwSBkiREgC8QOy5MpYR8vkwdR34xpRtVkNNaOWKX7.jpg"
+    alt="Audi R8"
+    onclick="openLightbox(this)"
+  >
+
+  <p>
+    Audi R8 är en sportbil från Audi. Den är känd för sin starka motor,
+    sportiga design och snabba acceleration.
+  </p>
+
+  <div class="video-box">
+    <iframe
+      src="https://www.youtube.com/embed/7lIZGLKyMuQ"
+      title="Audi R8 video"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <a href="index.html" class="btn">Tillbaka</a>
+
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+
+  <span class="close">&times;</span>
+
+  <img id="lightbox-img">
+
+</div>
+
+<script>
+function openLightbox(img) {
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightbox-img").src = img.src;
+}
+
+function closeLightbox(event) {
+  if (
+    event.target.id === "lightbox" ||
+    event.target.classList.contains("close")
+  ) {
+    document.getElementById("lightbox").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
